@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deriv Bot Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <button class="close-btn">×</button>
+                <h1>Build a trading bot without coding |...</h1>
+                <button class="menu-btn">⋮</button>
+            </div>
+            <div class="balance-section">
+                <span class="balance-flag">🇺🇸</span>
+                <span class="balance-amount" id="balance">247,286.40 USD</span>
+                <span class="dropdown">▼</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="summary">Summary</button>
+            <button class="tab" data-tab="transactions">Transactions</button>
+            <button class="tab" data-tab="journal">Journal</button>
+        </div>
+
+        <!-- Summary Tab -->
+        <div class="tab-content active" id="summary">
+            <div class="action-buttons">
+                <button class="btn btn-download">Download</button>
+                <button class="btn btn-details">View Details</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Type</span>
+                    <span class="stat-value">📊 📈</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Entry/Exit spot</span>
+                    <span class="stat-value" id="entryExit">9423.89</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Buy price and P/L</span>
+                    <span class="stat-value" id="buyPrice">499.00 USD</span>
+                </div>
+            </div>
+
+            <!-- Transactions Table -->
+            <div class="transactions-container">
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Entry/Exit</th>
+                            <th>Buy Price & P/L</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Summary Stats -->
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <span class="stat-label">Total stake</span>
+                    <span class="stat-value" id="totalStake">29,940.00 USD</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Total payout</span>
+                    <span class="stat-value" id="totalPayout">248,248.20 USD</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">No. of runs</span>
+                    <span class="stat-value" id="noOfRuns">60</span>
+                </div>
+            </div>
+
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <span class="stat-label">Contracts lost</span>
+                    <span class="stat-value loss" id="contractsLost">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Contracts won</span>
+                    <span class="stat-value win" id="contractsWon">60</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Total profit/loss</span>
+                    <span class="stat-value profit" id="totalProfit">+248,308.20 USD</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Tab -->
+        <div class="tab-content" id="transactions">
+            <table class="transactions-table full">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Asset</th>
+                        <th>Entry</th>
+                        <th>Exit</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="allTransactionsBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Journal Tab -->
+        <div class="tab-content" id="journal">
+            <div class="journal-content">
+                <p>Bot trading journal will appear here</p>
+            </div>
+        </div>
+
+        <!-- Control Section -->
+        <div class="control-section">
+            <div class="config-section">
+                <label>API Token:</label>
+                <input type="password" id="apiToken" placeholder="Enter your Deriv API token">
+                
+                <label>Account Type:</label>
+                <select id="accountType">
+                    <option value="demo">Demo</option>
+                    <option value="real">Real</option>
+                </select>
+                
+                <label>Max Contracts:</label>
+                <input type="number" id="maxContracts" value="60" min="1">
+                
+                <label>Stake Amount (USD):</label>
+                <input type="number" id="stakeAmount" value="499" min="1">
+            </div>
+
+            <div class="bot-controls">
+                <button class="btn btn-primary" id="initBtn">Initialize Bot</button>
+                <button class="btn btn-success" id="runBtn" disabled>▶ Run</button>
+                <button class="btn btn-danger" id="stopBtn" disabled>Stop</button>
+                <button class="btn btn-secondary" id="resetBtn">Reset</button>
+            </div>
+            
+            <div class="status-bar">
+                <span id="botStatus">Bot is not running</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
